@@ -2,12 +2,33 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>The Viral $1 Wall – Buy 1 pixel for $1</title>
+  <title>The Viral $1 Wall – Own 1 pixel for $1 | Internet History 2026</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="The Viral $1 Wall – 1,000,000 pixels. $1 per pixel. Buy one or many, add your logo/link, and become part of internet history 2025." />
+  <meta name="description" content="1,000,000 pixels. $1 per pixel. Buy one or many, add your logo/link, and become part of internet history — inspired by the legendary Million Dollar Homepage." />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://viral1wall.com/" />
+  <meta property="og:title" content="The Viral $1 Wall – Own a pixel for $1" />
+  <meta property="og:description" content="1,000,000 pixels. $1 per pixel. Add your logo, link your brand, and become part of internet history. Inspired by the original Million Dollar Homepage." />
+  <meta property="og:image" content="https://viral1wall.com/og-preview.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@viralwall" />
+  <meta name="twitter:title" content="The Viral $1 Wall – Own a pixel for $1" />
+  <meta name="twitter:description" content="1,000,000 pixels. $1 per pixel. Add your logo, link your brand, and become part of internet history." />
+  <meta name="twitter:image" content="https://viral1wall.com/og-preview.png" />
+
+  <!-- Canonical -->
+  <link rel="canonical" href="https://viral1wall.com/" />
   <style>
     :root{
       --bg-gradient:linear-gradient(135deg,#ff6fd8,#ffcc70,#00f5a0,#00d4ff);
+      --accent-pink:#ff6fd8;
+      --accent-cyan:#00d4ff;
+      --accent-green:#00f5a0;
+      --accent-yellow:#ffcc70;
     }
     *{box-sizing:border-box;margin:0;padding:0}
     body{
@@ -39,17 +60,75 @@
     .nav-btn-ghost{background:rgba(10,10,20,.8);color:#f5f5f5;border:1px solid rgba(255,255,255,.18)}
 
     /* HERO */
-    .hero{min-height:70vh;display:flex;align-items:center;justify-content:center;padding:5rem 1.25rem 2rem;text-align:center}
+    /* ANNOUNCE BAR */
+    .announce-bar{background:linear-gradient(90deg,#ff6fd8,#ffcc70,#00f5a0,#00d4ff);color:#111;text-align:center;padding:.4rem 1rem;font-size:.78rem;font-weight:700;letter-spacing:.06em}
+
+    .hero{min-height:78vh;display:flex;align-items:center;justify-content:center;padding:5.5rem 1.25rem 2.5rem;text-align:center}
     .hero-inner{max-width:960px;margin:0 auto}
     .pill{display:inline-flex;align-items:center;gap:.35rem;padding:.25rem .9rem;border-radius:999px;background:rgba(0,0,0,.7);border:1px solid rgba(255,255,255,.18);font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;margin-bottom:1rem}
-    .pill-dot{width:7px;height:7px;border-radius:50%;background:#00ffb3;box-shadow:0 0 8px #00ffb3}
+    .pill-dot{width:7px;height:7px;border-radius:50%;background:#00ffb3;box-shadow:0 0 8px #00ffb3;animation:pulse 2s infinite}
+    @keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 8px #00ffb3}50%{opacity:.5;box-shadow:0 0 3px #00ffb3}}
     h1{font-size:clamp(2.4rem,5vw,3.2rem);line-height:1.05;margin-bottom:1rem}
-    h1 .highlight{background:var(--bg-gradient);-webkit-background-clip:text;color:transparent}
+    h1 .highlight{background:var(--bg-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;color:transparent}
+    .hero-nostalgia{display:inline-block;font-size:.82rem;opacity:.65;border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:.35rem .8rem;margin-bottom:1.4rem}
     .hero-sub{max-width:760px;margin:.5rem auto 1.4rem;font-size:.98rem;opacity:.9}
     .hero-cta{display:flex;justify-content:center;gap:.85rem;flex-wrap:wrap;margin-bottom:1rem}
-    .btn{border-radius:999px;padding:.75rem 1.4rem;font-weight:600;font-size:.95rem;display:inline-flex;align-items:center;gap:.5rem}
-    .btn-primary{background:var(--bg-gradient);color:#111}
+    .btn{border-radius:999px;padding:.75rem 1.6rem;font-weight:700;font-size:.95rem;display:inline-flex;align-items:center;gap:.5rem;transition:transform .15s,box-shadow .15s}
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{background:var(--bg-gradient);color:#111;box-shadow:0 10px 35px rgba(255,111,216,.3)}
+    .btn-primary:hover{box-shadow:0 16px 45px rgba(255,111,216,.45)}
     .btn-ghost{background:rgba(0,0,0,.6);color:#f5f5f5;border:1px solid rgba(255,255,255,.22)}
+
+    /* TRUST ROW */
+    .trust-row{display:flex;gap:1.2rem;justify-content:center;flex-wrap:wrap;margin:1rem 0;font-size:.8rem;opacity:.65}
+    .trust-item{display:flex;align-items:center;gap:.3rem}
+
+    /* STATS */
+    .stats-row{display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;margin:1.5rem 0 .5rem}
+    .stat-item{text-align:center}
+    .stat-num{font-size:2rem;font-weight:800;background:var(--bg-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
+    .stat-label{font-size:.75rem;opacity:.6;text-transform:uppercase;letter-spacing:.1em;margin-top:.15rem}
+
+    /* PROGRESS */
+    .progress-section{max-width:1200px;margin:0 auto;padding:0 1.25rem 2rem}
+    .progress-wrap{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:999px;height:10px;overflow:hidden;margin-bottom:.5rem}
+    .progress-bar{height:100%;background:var(--bg-gradient);border-radius:999px;transition:width .6s ease;width:0%}
+    .progress-label{display:flex;justify-content:space-between;font-size:.78rem;opacity:.7}
+
+    /* WHY BUY */
+    .why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:1rem}
+    .why-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:1.2rem;transition:border-color .2s}
+    .why-card:hover{border-color:rgba(255,255,255,.25)}
+    .why-icon{font-size:1.8rem;margin-bottom:.5rem}
+    .why-title{font-weight:700;margin-bottom:.35rem;font-size:.95rem}
+    .why-desc{font-size:.85rem;opacity:.7;line-height:1.5}
+
+    /* SHARE */
+    .share-section{text-align:center;padding:2rem 1.25rem 3rem;max-width:700px;margin:0 auto}
+    .share-title{font-size:1.3rem;font-weight:700;margin-bottom:.5rem}
+    .share-sub{font-size:.9rem;opacity:.7;margin-bottom:1.2rem}
+    .share-btns{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap}
+    .share-btn{border-radius:12px;padding:.6rem 1.2rem;font-weight:600;font-size:.88rem;display:inline-flex;align-items:center;gap:.45rem;cursor:pointer;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:#f5f5f5;transition:background .15s}
+    .share-btn:hover{background:rgba(255,255,255,.13)}
+    .share-btn-x{background:#000;border-color:rgba(255,255,255,.25)}
+    .copy-success{font-size:.78rem;opacity:0;transition:opacity .3s;color:#00f5a0;margin-top:.5rem}
+    .copy-success.show{opacity:1}
+
+    /* FAQ */
+    .faq-item{border-bottom:1px solid rgba(255,255,255,.08);padding:.9rem 0}
+    .faq-item:last-child{border-bottom:none}
+    .faq-q{font-weight:700;margin-bottom:.4rem;font-size:.95rem}
+    .faq-a{font-size:.88rem;opacity:.8;line-height:1.6}
+
+    /* FOOTER */
+    .footer{border-top:1px solid rgba(255,255,255,.08);padding:2rem 1.25rem;text-align:center;font-size:.8rem;opacity:.5;max-width:1200px;margin:0 auto}
+
+    @media(max-width:480px){
+      .top-nav-actions .nav-btn-ghost:not(.nav-btn-twitter){display:none}
+      h1{font-size:2rem}
+      .stats-row{gap:1.2rem}
+      .stat-num{font-size:1.5rem}
+    }
 
     .section{padding:1.5rem 1.25rem 3rem;max-width:1200px;margin:0 auto}
     .section-header{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:space-between;align-items:baseline;margin-bottom:1rem}
@@ -102,6 +181,12 @@
   </style>
 </head>
 <body>
+
+  <!-- ANNOUNCEMENT BAR -->
+  <div class="announce-bar">
+    🚀 Launch week — be one of the first 1,000 pixel owners and claim your spot in internet history
+  </div>
+
   <!-- NAV -->
   <nav class="top-nav">
     <div class="top-nav-inner">
@@ -109,12 +194,12 @@
         <div class="nav-logo-mark"></div>
         <div class="nav-logo-text">
           <span>The Viral $1 Wall</span>
-          <span>1 pixel = $1 • 2025</span>
+          <span>1 pixel = $1 • 2026</span>
         </div>
         <div class="nav-chip">1,000,000 pixels • $1 each • No gaps</div>
       </div>
-      <div class="top-nav-actions">
-        <a href="https://twitter.com/viralwall" class="nav-btn nav-btn-ghost" target="_blank" rel="noopener">🐦 Twitter</a>
+      <div class="top-nav-actions" style="display:flex;gap:.4rem;flex-wrap:wrap;align-items:center">
+        <a href="https://twitter.com/viralwall" class="nav-btn nav-btn-ghost nav-btn-twitter" target="_blank" rel="noopener">𝕏 Follow</a>
         <button class="nav-btn nav-btn-primary" id="scrollToWall">💸 Buy pixels</button>
         <a class="nav-btn nav-btn-ghost" href="mailto:vulkoshishkov87@gmail.com">✉️ Contact</a>
       </div>
@@ -124,24 +209,92 @@
   <!-- HERO -->
   <header class="hero">
     <div class="hero-inner">
-      <div class="pill"><span class="pill-dot"></span> INTERNET ART EXPERIMENT • 2025 EDITION</div>
-      <h1><span class="highlight">The Viral $1 Wall</span><br/>Buy one pixel for $1 – or a hundred.</h1>
-      <p class="hero-sub">Hover and click to select any pixels you want. Checkout via Stripe (Apple Pay/Google Pay supported). After payment you’ll send us your image/logo and link — we’ll compose your pixels on the wall within 24–48h.</p>
+      <div class="pill"><span class="pill-dot"></span> LIVE NOW • INTERNET ART EXPERIMENT 2026</div>
+      <h1>Own a piece of<br/><span class="highlight">internet history</span><br/>for just $1.</h1>
+      <p class="hero-sub">
+        1,000,000 pixels. $1 each. Add your logo, link your brand, and lock in your spot on the wall — forever.
+        Inspired by the legendary <strong>Million Dollar Homepage</strong> that made the internet go wild in 2005.
+      </p>
+      <div class="hero-nostalgia">
+        💡 The original sold all 1,000,000 pixels. Be early this time.
+      </div>
       <div class="hero-cta">
-        <button class="btn btn-primary" id="viewWallBtn">🚀 View the Wall</button>
+        <button class="btn btn-primary" id="viewWallBtn">🚀 Claim your pixels</button>
         <button class="btn btn-ghost" id="viewFAQBtn">❓ How it works</button>
+      </div>
+      <div class="trust-row">
+        <span class="trust-item">🔒 Secure checkout via Stripe</span>
+        <span class="trust-item">⚡ Apple Pay &amp; Google Pay</span>
+        <span class="trust-item">✅ Permanent — no recurring fees</span>
       </div>
     </div>
   </header>
+
+  <!-- STATS + PROGRESS BAR -->
+  <div class="progress-section">
+    <div class="stats-row">
+      <div class="stat-item">
+        <div class="stat-num" id="statSold">0</div>
+        <div class="stat-label">Pixels Sold</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num" id="statAvail">1,000,000</div>
+        <div class="stat-label">Still Available</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">$1</div>
+        <div class="stat-label">Per Pixel</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">∞</div>
+        <div class="stat-label">Your link, forever</div>
+      </div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+    <div class="progress-label">
+      <span id="progressLeft">0 pixels sold</span>
+      <span id="progressRight">1,000,000 available</span>
+    </div>
+  </div>
+
+  <!-- WHY BUY -->
+  <section class="section" id="whySection">
+    <div class="section-header"><h2>Why buy a pixel?</h2></div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">🏛️</div>
+        <div class="why-title">Permanent spot</div>
+        <div class="why-desc">Your logo and link live on the wall forever. No subscription, no expiry. One-time $1 per pixel.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🌐</div>
+        <div class="why-title">Backlink to your site</div>
+        <div class="why-desc">Every pixel block links directly to your URL — good for brand visibility and backlinks.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🦄</div>
+        <div class="why-title">Internet history</div>
+        <div class="why-desc">Be part of the 2026 version of the Million Dollar Homepage. The earlier you buy, the better your spot.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🎨</div>
+        <div class="why-title">Your brand, your art</div>
+        <div class="why-desc">Buy enough pixels to display your logo in full color. A 32×32 block = 1024 pixels = $1,024.</div>
+      </div>
+    </div>
+  </section>
 
   <!-- WALL -->
   <main class="section" id="wallSection">
     <div class="section-header">
       <h2>Live Wall</h2>
       <div class="counter">
-        Filled pixels: <span id="filledCount">0</span> / <span>1,000,000</span>
+        Filled: <span id="filledCount">0</span> / <span>1,000,000</span> pixels
       </div>
     </div>
+    <p style="font-size:.85rem;opacity:.6;margin-bottom:.8rem">Click a pixel to add it to your selection. Double-click for quick buy. Hover to inspect.</p>
 
     <div class="grid-wrapper">
       <div class="grid-inner million-wall">
@@ -161,25 +314,73 @@
     </div>
   </main>
 
+  <!-- SHARE SECTION -->
+  <div class=”share-section” id=”shareSection”>
+    <div class=”share-title”>Help the wall go viral 🚀</div>
+    <div class=”share-sub”>Share with your audience and be part of the story from day one.</div>
+    <div class=”share-btns”>
+      <button class=”share-btn share-btn-x” id=”shareX”>𝕏 Share on X</button>
+      <button class=”share-btn” id=”copyLink”>🔗 Copy link</button>
+    </div>
+    <div class=”copy-success” id=”copySuccess”>Link copied to clipboard!</div>
+  </div>
+
   <!-- FAQ -->
-  <section class="section" id="faqSection">
-    <div class="section-header"><h2>Questions — Frequently Asked</h2></div>
-    <div class="grid-wrapper" style="padding:0;border-radius:18px">
-      <div class="grid-inner" style="padding:1rem 1.25rem">
-        <h3 style="margin:.2rem 0 0.6rem">What am I buying?</h3>
-        <p style="opacity:.9">Exactly one visual pixel on a 1000×1000 wall for $1. You can buy as many as you want; we’ll compose your pixels into a logo/shape and link it to your URL.</p>
-        <h3 style="margin:1rem 0 .6rem">How does it work?</h3>
-        <ul style="opacity:.9;line-height:1.6">
-          <li>Hover to see a pixel ID; click to add/remove it to your selection.</li>
-          <li>Press “Checkout” in the bottom bar. We pass the quantity to Stripe automatically.</li>
-          <li>After payment you’re redirected to a short form where your selected pixel IDs are prefilled.</li>
-          <li>We place your image/logo across those pixels within 24–48 hours.</li>
-        </ul>
-        <h3 style="margin:1rem 0 .6rem">Rules</h3>
-        <p style="opacity:.9">No hate/illegal/explicit/scammy content. This is an art/nostalgia project — no traffic promises.</p>
+  <section class=”section” id=”faqSection”>
+    <div class=”section-header”><h2>Frequently Asked Questions</h2></div>
+    <div class=”grid-wrapper” style=”padding:0;border-radius:18px”>
+      <div class=”grid-inner” style=”padding:1rem 1.25rem”>
+
+        <div class=”faq-item”>
+          <div class=”faq-q”>What exactly am I buying?</div>
+          <div class=”faq-a”>One visual pixel on a 1000×1000 wall for $1. Buy as many as you want — we compose them into your logo/shape and link to your URL. Your spot is permanent.</div>
+        </div>
+
+        <div class=”faq-item”>
+          <div class=”faq-q”>How does it work, step by step?</div>
+          <div class=”faq-a”>
+            <ol style=”padding-left:1.2rem;line-height:1.8”>
+              <li>Hover to see a pixel ID; click to add/remove it to your selection.</li>
+              <li>Press “Checkout” in the bottom bar — quantity goes to Stripe automatically.</li>
+              <li>Pay securely with card, Apple Pay, or Google Pay.</li>
+              <li>After payment, fill in a short form with your image/logo and pixel IDs.</li>
+              <li>We place your image across those pixels within 24–48 hours.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class=”faq-item”>
+          <div class=”faq-q”>How many pixels do I need for a logo?</div>
+          <div class=”faq-a”>A 10×10 block (100 pixels = $100) is the minimum for a recognizable shape. A 32×32 block (1024 pixels = $1,024) gives a clear, crisp logo.</div>
+        </div>
+
+        <div class=”faq-item”>
+          <div class=”faq-q”>Is my placement permanent?</div>
+          <div class=”faq-a”>Yes. Once placed, it stays forever. No subscriptions, no renewal fees. One-time payment.</div>
+        </div>
+
+        <div class=”faq-item”>
+          <div class=”faq-q”>What are the rules?</div>
+          <div class=”faq-a”>No hate speech, illegal content, explicit material, or scam links. This is an art and nostalgia project — we reserve the right to reject content that violates these rules.</div>
+        </div>
+
+        <div class=”faq-item”>
+          <div class=”faq-q”>Can I get a refund?</div>
+          <div class=”faq-a”>Refunds are available if we cannot place your pixels as agreed. Once pixels are placed on the wall, sales are final. Contact us at vulkoshishkov87@gmail.com.</div>
+        </div>
+
       </div>
     </div>
   </section>
+
+  <!-- FOOTER -->
+  <footer class=”footer”>
+    <p>© 2026 The Viral $1 Wall — All rights reserved ·
+      <a href=”mailto:vulkoshishkov87@gmail.com” style=”opacity:.8;text-decoration:underline”>Contact</a> ·
+      <a href=”https://twitter.com/viralwall” target=”_blank” rel=”noopener” style=”opacity:.8;text-decoration:underline”>𝕏 @viralwall</a>
+    </p>
+    <p style=”margin-top:.35rem;font-size:.72rem”>Inspired by the original Million Dollar Homepage (2005). Payments processed securely by Stripe.</p>
+  </footer>
 
   <!-- CHECKOUT BAR -->
   <div class="checkout-bar" id="checkoutBar">
@@ -210,20 +411,49 @@
 
   <script>
     /* ===== CONFIG ===== */
-    // Must be a $1 Stripe Payment Link with quantity enabled.
     const STRIPE_CHECKOUT_URL = "https://buy.stripe.com/eVq9AT4PK4PQ9AIa5p4F200";
-    // After Stripe, send them to a form – if it's Google Form, you can prefill with ?entry=... (set CLAIM_FORM_URL to your form)
-    const CLAIM_FORM_URL    = "https://example.com/your-claim-form"; // <- change to your form
+    const CLAIM_FORM_URL    = "https://example.com/your-claim-form"; // <- TODO: replace with your form URL
     const CONTACT_EMAIL     = "vulkoshishkov87@gmail.com";
+    const SITE_URL          = "https://viral1wall.com";
 
     const PIXELS_PER_SIDE   = 1000;
     const TOTAL_PIXELS      = PIXELS_PER_SIDE * PIXELS_PER_SIDE;
     const PRICE_PER_PIXEL   = 1;
 
+    /* ===== DEMO DATA (показва стената като жива — замени с реални данни) ===== */
+    const DEMO_BLOCKS = [
+      { x: 50,  y: 50,  w: 20, h: 10, color: "#ff6fd8", title: "YourLogo.com" },
+      { x: 120, y: 55,  w: 15, h: 12, color: "#00d4ff", title: "StartupXYZ"   },
+      { x: 200, y: 45,  w: 25, h: 8,  color: "#ffcc70", title: "PixelBrand"   },
+      { x: 80,  y: 130, w: 18, h: 14, color: "#00f5a0", title: "WebAgency"    },
+      { x: 300, y: 80,  w: 12, h: 12, color: "#c084fc", title: "CryptoDAO"    },
+      { x: 400, y: 60,  w: 30, h: 10, color: "#fb923c", title: "TechBlog"     },
+      { x: 160, y: 200, w: 20, h: 20, color: "#38bdf8", title: "DesignStudio" },
+      { x: 500, y: 120, w: 15, h: 15, color: "#f472b6", title: "ArtProject"   },
+      { x: 600, y: 50,  w: 22, h: 8,  color: "#a3e635", title: "GrowthHack"   },
+      { x: 700, y: 90,  w: 10, h: 20, color: "#facc15", title: "SaaS.app"     },
+    ];
+
     /* ===== STORAGE ===== */
-    const claimedPixels     = new Set(); // start empty
+    const claimedPixels     = new Set();
     const selectedPixels    = new Set();
-    const pixelData         = {};        // id -> {title,url,image}
+    const pixelData         = {};
+
+    /* ===== LOAD DEMO BLOCKS ===== */
+    function loadDemoBlocks(){
+      for(const block of DEMO_BLOCKS){
+        for(let dy=0; dy<block.h; dy++){
+          for(let dx=0; dx<block.w; dx++){
+            const px = block.x + dx;
+            const py = block.y + dy;
+            if(px>=PIXELS_PER_SIDE || py>=PIXELS_PER_SIDE) continue;
+            const id = py * PIXELS_PER_SIDE + px + 1;
+            claimedPixels.add(id);
+            pixelData[id] = { title: block.title, color: block.color };
+          }
+        }
+      }
+    }
 
     /* ===== DOM ===== */
     const canvas            = document.getElementById("pixelCanvas");
@@ -231,6 +461,7 @@
     const tooltip           = document.getElementById("pixelTooltip");
     const tooltipTitle      = document.getElementById("pixelTooltipTitle");
     const tooltipStatus     = document.getElementById("pixelTooltipStatus");
+    const tooltipPreview    = document.getElementById("pixelPreview");
     const filledCountEl     = document.getElementById("filledCount");
 
     const bar               = document.getElementById("checkoutBar");
@@ -246,23 +477,58 @@
     const modalAddSel       = document.getElementById("modalAddSel");
     const modalClose        = document.getElementById("modalClose");
 
+    /* ===== STATS UPDATE ===== */
+    function updateStats(){
+      const sold  = claimedPixels.size;
+      const avail = TOTAL_PIXELS - sold;
+      const pct   = (sold / TOTAL_PIXELS * 100).toFixed(4);
+      filledCountEl.textContent = sold.toLocaleString();
+      document.getElementById("statSold").textContent  = sold.toLocaleString();
+      document.getElementById("statAvail").textContent = avail.toLocaleString();
+      document.getElementById("progressBar").style.width = (sold > 0 ? Math.max(Number(pct), 0.5) : 0) + "%";
+      document.getElementById("progressLeft").textContent  = `${sold.toLocaleString()} pixels sold (${pct}%)`;
+      document.getElementById("progressRight").textContent = `${avail.toLocaleString()} available`;
+    }
+
     /* ===== CANVAS ===== */
     function initCanvas(){
       canvas.width  = PIXELS_PER_SIDE;
       canvas.height = PIXELS_PER_SIDE;
 
-      // background
       ctx.fillStyle = "#151515";
-      ctx.fillRect(0,0,PIXELS_PER_SIDE,PIXELS_PER_SIDE);
+      ctx.fillRect(0, 0, PIXELS_PER_SIDE, PIXELS_PER_SIDE);
 
-      // (optional) super subtle grid to help eyes
       ctx.strokeStyle = "rgba(255,255,255,.03)";
       ctx.lineWidth = 1;
-      for(let x=0;x<=PIXELS_PER_SIDE;x+=10){ctx.beginPath();ctx.moveTo(x+0.5,0);ctx.lineTo(x+0.5,PIXELS_PER_SIDE);ctx.stroke();}
-      for(let y=0;y<=PIXELS_PER_SIDE;y+=10){ctx.beginPath();ctx.moveTo(0,y+0.5);ctx.lineTo(PIXELS_PER_SIDE,y+0.5);ctx.stroke();}
+      for(let x=0; x<=PIXELS_PER_SIDE; x+=10){
+        ctx.beginPath(); ctx.moveTo(x+.5,0); ctx.lineTo(x+.5,PIXELS_PER_SIDE); ctx.stroke();
+      }
+      for(let y=0; y<=PIXELS_PER_SIDE; y+=10){
+        ctx.beginPath(); ctx.moveTo(0,y+.5); ctx.lineTo(PIXELS_PER_SIDE,y+.5); ctx.stroke();
+      }
 
-      filledCountEl.textContent = claimedPixels.size.toString();
-      drawSelectedOverlay();
+      // draw claimed pixels with their color
+      for(const id of claimedPixels){
+        const idx = id-1;
+        const py  = Math.floor(idx/PIXELS_PER_SIDE);
+        const px  = idx % PIXELS_PER_SIDE;
+        ctx.fillStyle = (pixelData[id] && pixelData[id].color) ? pixelData[id].color : "#888";
+        ctx.fillRect(px, py, 1, 1);
+      }
+
+      // draw selected overlay
+      ctx.save();
+      ctx.globalAlpha = 0.9;
+      for(const id of selectedPixels){
+        const idx = id-1;
+        const py  = Math.floor(idx/PIXELS_PER_SIDE);
+        const px  = idx % PIXELS_PER_SIDE;
+        ctx.fillStyle = "#00bcd4";
+        ctx.fillRect(px, py, 1, 1);
+      }
+      ctx.restore();
+
+      updateStats();
     }
 
     function getMousePixel(e){
@@ -270,88 +536,63 @@
       const x = Math.floor((e.clientX - r.left) * PIXELS_PER_SIDE / r.width);
       const y = Math.floor((e.clientY - r.top ) * PIXELS_PER_SIDE / r.height);
       if(x<0||x>=PIXELS_PER_SIDE||y<0||y>=PIXELS_PER_SIDE) return null;
-      return {x,y,id:y*PIXELS_PER_SIDE+x+1};
-    }
-
-    function drawPixel(x,y,color){
-      ctx.fillStyle = color;
-      ctx.fillRect(x,y,1,1);
-    }
-
-    function redrawBase(){
-      // For performance we don't repaint full background each move.
-      // We only paint selected overlay anew when selection changes.
-    }
-
-    function drawSelectedOverlay(){
-      // Repaint selection pixels as semi-transparent color overlay
-      // We draw over the existing canvas (grid remains faint beneath).
-      ctx.save();
-      ctx.globalAlpha = 0.9;
-      for (const id of selectedPixels){
-        const idx = id-1; const y = Math.floor(idx/PIXELS_PER_SIDE); const x = idx % PIXELS_PER_SIDE;
-        ctx.fillStyle = "#00bcd4"; // cyan-ish
-        ctx.fillRect(x,y,1,1);
-      }
-      ctx.restore();
+      return {x, y, id: y*PIXELS_PER_SIDE+x+1};
     }
 
     function refreshSelectionBar(){
       const n = selectedPixels.size;
       if(n>0){
         bar.style.display = "block";
-        selCountEl.textContent = n.toString();
+        selCountEl.textContent = n.toLocaleString();
         selTotalEl.textContent = `$${(n*PRICE_PER_PIXEL).toLocaleString()}`;
-      }else{
+      } else {
         bar.style.display = "none";
       }
     }
 
     function toggleSelect(id){
-      if (claimedPixels.has(id)) return; // cannot select taken
-      if (selectedPixels.has(id)) selectedPixels.delete(id);
+      if(claimedPixels.has(id)) return;
+      if(selectedPixels.has(id)) selectedPixels.delete(id);
       else selectedPixels.add(id);
-      initCanvas(); // cheap enough; grid+overlay
+      initCanvas();
       refreshSelectionBar();
     }
 
     /* ===== TOOLTIP ===== */
-    function showTooltip(e,p){
+    function showTooltip(e, p){
       const r = canvas.getBoundingClientRect();
       tooltip.style.left = `${e.clientX - r.left}px`;
-      tooltip.style.top  = `${e.clientY - r.top }px`;
+      tooltip.style.top  = `${e.clientY - r.top}px`;
       tooltip.hidden = false;
-
       const isClaimed = claimedPixels.has(p.id);
-      tooltipTitle.textContent = `Pixel #${p.id.toLocaleString()}`;
+      const data = pixelData[p.id];
+      tooltipTitle.textContent = (isClaimed && data) ? data.title : `Pixel #${p.id.toLocaleString()}`;
       tooltipStatus.textContent = isClaimed ? "Taken" : "Free • $1";
+      tooltipPreview.style.background = (isClaimed && data && data.color) ? data.color : "#333";
     }
-    function hideTooltip(){ tooltip.hidden=true; }
+    function hideTooltip(){ tooltip.hidden = true; }
 
     /* ===== EVENTS ===== */
     canvas.addEventListener("mousemove", (e)=>{
       const p = getMousePixel(e);
-      if(!p){hideTooltip();return;}
-      showTooltip(e,p);
+      if(!p){ hideTooltip(); return; }
+      showTooltip(e, p);
     });
     canvas.addEventListener("mouseleave", hideTooltip);
 
-    // Click toggles selection
     canvas.addEventListener("click", (e)=>{
       const p = getMousePixel(e);
       if(!p) return;
-      if (claimedPixels.has(p.id)) return;
+      if(claimedPixels.has(p.id)) return;
       toggleSelect(p.id);
     });
 
-    // Double click opens quick-buy modal for that single pixel
     canvas.addEventListener("dblclick", (e)=>{
       const p = getMousePixel(e);
       if(!p) return;
       openSinglePixelModal(p.id);
     });
 
-    // Bottom bar
     clearSelBtn.addEventListener("click", ()=>{
       selectedPixels.clear();
       initCanvas();
@@ -361,35 +602,49 @@
     checkoutBtn.addEventListener("click", ()=>{
       const qty = selectedPixels.size;
       if(qty<1) return;
-      // save selection to session so the claim form can read it on return page (optional)
       sessionStorage.setItem("viralwall_selection", JSON.stringify(Array.from(selectedPixels)));
-
-      // Stripe payment link with quantity
-      const stripeUrl = `${STRIPE_CHECKOUT_URL}?quantity=${qty}`;
-      window.open(stripeUrl, "_blank");
-
-      // Optionally also open claim form with prefilled IDs (user can fill after paying)
-      // window.open(`${CLAIM_FORM_URL}?pixels=${encodeURIComponent(Array.from(selectedPixels).join(","))}`, "_blank");
+      window.open(`${STRIPE_CHECKOUT_URL}?quantity=${qty}`, "_blank");
     });
 
-    // Single-pixel modal
+    /* ===== MODAL ===== */
     function openSinglePixelModal(id){
-      modalTitle.textContent = `Pixel #${id.toLocaleString()}`;
+      modalTitle.textContent  = `Pixel #${id.toLocaleString()}`;
       modalStatus.textContent = claimedPixels.has(id) ? "Taken" : "Free";
-      modalBuyLink.href = `${STRIPE_CHECKOUT_URL}?quantity=1`;
-      modalAddSel.onclick = ()=>{ if(!claimedPixels.has(id)){ selectedPixels.add(id); initCanvas(); refreshSelectionBar(); } modalBackdrop.style.display="none"; };
+      modalBuyLink.href       = `${STRIPE_CHECKOUT_URL}?quantity=1`;
+      modalAddSel.onclick     = ()=>{
+        if(!claimedPixels.has(id)){ selectedPixels.add(id); initCanvas(); refreshSelectionBar(); }
+        modalBackdrop.style.display = "none";
+      };
       modalBackdrop.style.display = "flex";
     }
-    modalClose.addEventListener("click", ()=> modalBackdrop.style.display="none" );
-    modalBackdrop.addEventListener("click", (e)=>{ if(e.target===modalBackdrop) modalBackdrop.style.display="none"; });
+    modalClose.addEventListener("click",  ()=> modalBackdrop.style.display="none");
+    modalBackdrop.addEventListener("click",(e)=>{ if(e.target===modalBackdrop) modalBackdrop.style.display="none"; });
 
-    /* ===== UI BUTTONS ===== */
-    document.getElementById("scrollToWall").addEventListener("click",()=>document.getElementById("wallSection").scrollIntoView({behavior:"smooth"}));
-    document.getElementById("viewWallBtn").addEventListener("click",()=>document.getElementById("wallSection").scrollIntoView({behavior:"smooth"}));
-    document.getElementById("viewFAQBtn").addEventListener("click",()=>document.getElementById("faqSection").scrollIntoView({behavior:"smooth"}));
+    /* ===== SHARE BUTTONS ===== */
+    document.getElementById("shareX").addEventListener("click", ()=>{
+      const text = encodeURIComponent("I just claimed my spot on The Viral $1 Wall — 1,000,000 pixels at $1 each. Be early and own a piece of internet history 🚀");
+      const url  = encodeURIComponent(SITE_URL);
+      window.open(`https://twitter.com/intent/tweet?text=${text}&url=${url}`, "_blank", "width=600,height=400");
+    });
+
+    document.getElementById("copyLink").addEventListener("click", ()=>{
+      navigator.clipboard.writeText(SITE_URL).then(()=>{
+        const el = document.getElementById("copySuccess");
+        el.classList.add("show");
+        setTimeout(()=> el.classList.remove("show"), 2500);
+      }).catch(()=> prompt("Copy this link:", SITE_URL));
+    });
+
+    /* ===== UI NAV ===== */
+    document.getElementById("scrollToWall").addEventListener("click", ()=> document.getElementById("wallSection").scrollIntoView({behavior:"smooth"}));
+    document.getElementById("viewWallBtn").addEventListener("click",  ()=> document.getElementById("wallSection").scrollIntoView({behavior:"smooth"}));
+    document.getElementById("viewFAQBtn").addEventListener("click",   ()=> document.getElementById("faqSection").scrollIntoView({behavior:"smooth"}));
 
     /* ===== START ===== */
-    document.addEventListener("DOMContentLoaded", initCanvas);
+    document.addEventListener("DOMContentLoaded", ()=>{
+      loadDemoBlocks();
+      initCanvas();
+    });
   </script>
 </body>
 </html>
